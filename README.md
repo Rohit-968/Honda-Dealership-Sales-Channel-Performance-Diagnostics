@@ -1,32 +1,49 @@
-# Honda Dealership — Sales & Channel Performance Diagnostics
+# Dealership Sales & Channel Performance Diagnostics (Power BI)
 
-Power BI analytics project built during my Data Analytics internship at Vision Honda India Limited, analyzing dealership sales performance, marketing channel ROI, and vehicle model portfolio strategy.
+**Built during my Business Analyst internship at Vision Honda (Vision Motors Pvt. Ltd.), Kochi, Jun–Jul 2026. Leadership had four years of invoices in spreadsheets and no single view of which models were growing or which lead channels earned their spend. This three-page Power BI dashboard gives them that view, and it surfaced three year-on-year decline patterns the spreadsheet reporting had missed.**
 
-## Overview
+![Executive overview page](https://github.com/user-attachments/assets/687bdc2f-8036-4135-b555-de8170d98432)
 
-Built a 3-page executive dashboard from a raw invoice-level sales export (1,407 records, FY2022–2025, 12 models, 22 lead sources) with no built-in pricing or cost data. Designed and documented an assumption-based pricing/CAC layer to enable revenue and ROI analysis, then modeled it as a proper star schema in Power BI with DAX-driven time intelligence.
+---
 
-## What's Inside
+## The questions
 
-**Data Model:** Star schema — fact table related to model-pricing and channel-CAC dimension tables, plus a dedicated Date table (DAX `CALENDAR()`) supporting FY/Quarter/Month intelligence.
+1. How are sales trending, and which models carry the volume?
+2. Which lead sources bring the most revenue per rupee of acquisition cost?
+3. Where does each model sit in its life cycle: growing, mature or declining?
 
-**Page 1 — Executive Overview:** KPIs, monthly sales trend, model mix, FY × Model heatmap matrix.
+## What I found
 
-**Page 2 — Channel Effectiveness:** Revenue-per-CAC-rupee ranking by lead source, plus a spend-vs-revenue-vs-volume bubble chart identifying which acquisition channels are actually efficient.
+- **The portfolio is mature, not expanding.** On a BCG Growth–Share Matrix no model qualifies as a Star: volume sits in high-share, flat-growth Cash Cows.
+- **Referral and owned digital channels beat traditional advertising** on revenue per rupee of acquisition cost.
+- **Three year-on-year decline patterns** surfaced that the existing spreadsheet reporting had not flagged.
 
-**Page 3 — Model Portfolio (BCG Matrix):** Every model plotted by YoY growth vs. volume across the 4 BCG quadrants. Key finding: no model qualifies as a true "Star" — the portfolio is mature, dominated by high-volume/flat-growth Cash Cows.
+**Recommendation:** defend share on the Cash Cow models instead of over-investing in acquisition, and move channel budget toward referral and owned digital sources.
 
-<img width="1281" height="722" alt="Screenshot 2026-07-14 151404" src="https://github.com/user-attachments/assets/687bdc2f-8036-4135-b555-de8170d98432" /> <img width="1291" height="729" alt="Screenshot 2026-07-14 151422" src="https://github.com/user-attachments/assets/6a8f7bf2-dba8-47e7-a243-da484218000a" />
+![Channel effectiveness and model portfolio pages](https://github.com/user-attachments/assets/6a8f7bf2-dba8-47e7-a243-da484218000a)
 
+## The dashboard
 
-## Key Insight & Recommendation
+| Page | What it shows |
+|---|---|
+| **1. Executive overview** | Headline KPIs, monthly sales trend, model mix, FY × model heat map |
+| **2. Channel effectiveness** | Revenue per CAC rupee by lead source; spend vs revenue vs volume bubble chart |
+| **3. Model portfolio** | Every model by YoY growth vs volume across the four BCG quadrants |
 
-No model combines high growth with high volume — the product portfolio is saturated, not expanding. Referral and owned-digital channels significantly outperform traditional advertising on revenue-per-rupee spent. Recommendation: defend share on existing Cash Cow models rather than over-investing in acquisition, and reallocate channel budget toward referral/digital-owned sources.
+## How it's built
 
-## Skills Demonstrated
+- **Data:** invoice-level export, 1,407 records, FY2022–FY2025, 12 models, 22 lead sources.
+- **Power Query** to clean and shape the export.
+- **Star schema:** sales fact table linked to model-pricing and channel-CAC dimensions, plus a DAX `CALENDAR()` date table.
+- **DAX** measures for revenue, YoY growth and revenue per CAC rupee, with fiscal year, quarter and month time intelligence.
 
-Power BI · DAX (measures, time intelligence, filter context) · Power Query · Data modeling (star schema) · BCG Growth-Share framework · Channel ROI analysis · Strategic recommendation writing
+The export had no price or cost fields, so pricing and CAC are **illustrative assumptions** kept in separate, editable reference tables. Sales volumes and lead sources are real, anonymised dealership records. Shared as a portfolio piece; not an official Honda deliverable.
 
-## Note on Data
+## Files
 
-Pricing and CAC figures are illustrative assumptions, kept in separate editable reference tables. Sales volumes and lead sources reflect actual (anonymized) dealership records. Independent personal project — not an official Honda deliverable.
+| File | What it is |
+|---|---|
+| `Honda-Retail-Revenue-Diagnostics-Dashboard.pbix` | The Power BI report (open in Power BI Desktop) |
+| `Annual Sales Data.xlsx` | The anonymised sales data |
+
+**Skills:** Power BI · DAX · Power Query · star-schema data modelling · BCG Growth–Share analysis · channel ROI · executive recommendations
